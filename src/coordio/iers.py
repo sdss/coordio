@@ -7,6 +7,7 @@
 # @License: BSD 3-clause (http://www.opensource.org/licenses/BSD-3-Clause)
 
 import os
+import ssl
 import urllib.request
 import warnings
 
@@ -94,7 +95,12 @@ class IERS:
         if channel == 'finals':
             URL = BASE_URL + 'standard/csv/finals.data.csv'
             warnings.warn(f'Downloading IERS table from {URL}.', CoordIOUserWarning)
-            url = urllib.request.urlopen(URL)
+
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+
+            url = urllib.request.urlopen(URL, context=ctx)
             data = url.read()
 
             with open(path, 'wb') as fd:

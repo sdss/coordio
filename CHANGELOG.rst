@@ -9,6 +9,7 @@ Next release
 * Remove support for Python 3.9.
 * Bump RTD OS to Ubuntu 24.04.
 * Use Numpy 2.0.
+* Disable SSL for IERS download.
 
 
 1.18.1 (2025-12-04)
