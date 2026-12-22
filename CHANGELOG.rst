@@ -10,6 +10,7 @@ Next release
 * Bump RTD OS to Ubuntu 24.04.
 * Use Numpy 2.0.
 * Disable SSL for IERS download.
+* Fix ``wokToPositioner`` failing with ``TypeError`` with Numpy 2.4 and newer, which broke ``FVCTransform.fit()``.
 
 
 1.18.1 (2025-12-04)
