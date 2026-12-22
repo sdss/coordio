@@ -136,6 +136,12 @@ def wokToPositioner(
         dx=dx, dy=dy, dz=0
     )
 
+    # wokToTangent returns one-element arrays. Since numpy 2.4 these are no
+    # longer converted to scalars implicitly, so pass plain floats to the
+    # C++ extension.
+    xt = numpy.asarray(xt).item()
+    yt = numpy.asarray(yt).item()
+
     if newInvKin:
         alpha, beta, alphaLH, betaLH, dist = tangentToPositioner2(
             [xt, yt], [xBeta, yBeta], la, alphaOffDeg, betaOffDeg
