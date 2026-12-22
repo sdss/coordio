@@ -4,7 +4,7 @@
 Change Log
 ==========
 
-Next release
+1.19.0 (2026-12-21)
 ------------
 * Remove support for Python 3.9.
 * Bump RTD OS to Ubuntu 24.04.
