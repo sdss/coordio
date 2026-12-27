@@ -108,6 +108,8 @@ def get_marginal(
         odd number or the closes odd number will be used.
     axis
         The axis of ``data`` along which to collapse the image.
+        ``axis=0`` gives the distribution along x and ``axis=1`` the
+        distribution along y.
     normalise
         Whether to normalise the marginal distribution. If a number, the
         amount by which to normalise.
@@ -167,6 +169,8 @@ def fit_gaussian_to_marginal(
         odd number or the closes odd number will be used.
     axis
         The axis of ``data`` along which to collapse the image.
+        ``axis=0`` gives the distribution along x and ``axis=1`` the
+        distribution along y.
     peak
         The peak of the detection. If passed, used for normalisation.
     sigma_0
@@ -211,7 +215,8 @@ def fit_gaussian_to_marginal(
 
     rms = numpy.sqrt(numpy.sum((marginal - gg(xx)) ** 2) / (len(xx) - 1))
 
-    if axis == 0:
+    # Collapsing along axis 0 (rows) gives the distribution along x.
+    if axis == 1:
         mean = y + gg.mean - box_size // 2
     else:
         mean = x + gg.mean - box_size // 2
@@ -312,8 +317,8 @@ def extract_marginal(
     sub = data - back.back()
 
     if len(detections) > 0:
-        for axis in [1, 0]:
-            ax = "x" if axis == 1 else "y"
+        for axis in [0, 1]:
+            ax = "x" if axis == 0 else "y"
 
             fit_df = detections.apply(
                 lambda d: pandas.Series(
@@ -441,7 +446,7 @@ def _plot_one_page(
                 row.x,
                 row.y,
                 box_size,
-                axis=0 if axis == "y" else 1,
+                axis=0 if axis == "x" else 1,
             )
 
             xx = numpy.arange(marginal.size) + row[axis] - box_size // 2
