@@ -202,7 +202,8 @@ def fit_gaussian_to_marginal(
     xx = numpy.arange(marginal.size)
 
     fitter = LevMarLSQFitter()
-    model = Gaussian1D(2, box_size / 2, sigma_0)
+    # The initial amplitude must be inside the bounds or the fit may not converge.
+    model = Gaussian1D(1, box_size / 2, sigma_0)
     model.amplitude.bounds = (0.1, 1.1)
 
     valid = 1
