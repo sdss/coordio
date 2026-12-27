@@ -49,6 +49,34 @@ def test_extract_marginal(image):
         assert row.ystd == pytest.approx(SIGMA_Y, abs=0.15)
 
 
+@pytest.mark.parametrize("sigma", [2.0, 2.6, 3.5])
+def test_extract_marginal_converges(sigma):
+    """The fit must reach the minimum regardless of the position in the pixel."""
+
+    centres = numpy.arange(60, 640, 80)
+    rng = numpy.random.default_rng(1)
+    x = numpy.repeat(centres, len(centres)) + rng.random(len(centres) ** 2)
+    y = numpy.tile(centres, len(centres)) + rng.random(len(centres) ** 2)
+
+    yy, xx = numpy.mgrid[0:700, 0:700]
+    data = rng.normal(1000, 8, (700, 700))
+    for x0, y0 in zip(x, y):
+        data += 8000 * numpy.exp(
+            -((xx - x0) ** 2 / 2 / sigma**2 + (yy - y0) ** 2 / 2 / (1.1 * sigma) ** 2)
+        )
+
+    detections = extraction.extract_marginal(data)
+    assert len(detections) == len(x)
+
+    for _, row in detections.iterrows():
+        source = numpy.argmin(numpy.hypot(x - row.x, y - row.y))
+        assert row.x1 == pytest.approx(x[source], abs=0.02)
+        assert row.y1 == pytest.approx(y[source], abs=0.02)
+
+    assert detections.xstd.median() == pytest.approx(sigma, rel=0.01)
+    assert detections.ystd.median() == pytest.approx(1.1 * sigma, rel=0.01)
+
+
 def test_extract_marginal_plot(image, tmp_path, monkeypatch):
     """The plotted marginals must match the axis of the fit they are shown with."""
 
