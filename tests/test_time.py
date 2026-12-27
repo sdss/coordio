@@ -6,6 +6,8 @@
 # @Filename: test_time.py
 # @License: BSD 3-clause (http://www.opensource.org/licenses/BSD-3-Clause)
 
+import datetime
+
 import astropy.time
 import pytest
 
@@ -33,6 +35,24 @@ def test_to_scales():
     assert time.to_utc() == pytest.approx(test_time.utc.jd, abs=1e-9)
     assert time.to_ut1() == pytest.approx(test_time.ut1.jd, abs=1e-9)
     assert time.to_tdb() == pytest.approx(test_time.tdb.jd, abs=1e-9)
+
+
+def test_time_datetime():
+
+    # Naive datetimes are interpreted as UTC.
+    naive = datetime.datetime(2021, 3, 12, 16, 3, 51)
+    assert Time(naive).jd == pytest.approx(
+        astropy.time.Time(naive, scale='utc').tai.jd, abs=1e-9)
+
+    # A timezone-aware datetime is converted to UTC.
+    tz = datetime.timezone(datetime.timedelta(hours=-8))
+    aware = datetime.datetime(2021, 3, 12, 16, 3, 51, tzinfo=tz)
+    assert Time(aware).jd == pytest.approx(
+        Time(datetime.datetime(2021, 3, 13, 0, 3, 51)).jd, abs=1e-9)
+
+    # A datetime in UTC is unaffected.
+    aware_utc = naive.replace(tzinfo=datetime.timezone.utc)
+    assert Time(aware_utc).jd == pytest.approx(Time(naive).jd, abs=1e-9)
 
 
 def test_get_dut1():
