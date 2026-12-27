@@ -4,8 +4,8 @@
 Change Log
 ==========
 
-Next release
-------------
+1.19.1 (2026-12-26)
+-------------------
 * `#32 <https://github.com/sdss/coordio/pull/32>`__: Fix ``extract_marginal()`` swapping the x and y axes of the marginal fits (``x1``, ``xstd``, ``xrms``, ``xfitvalid`` and the equivalent ``y`` columns) and of the marginal distributions in the plots. This changes the values of ``x1`` and ``y1`` by up to one pixel.
 * `#34 <https://github.com/sdss/coordio/pull/34>`__: Start the marginal fits in ``extract_marginal()`` with an amplitude inside the bounds. Before, the fits did not converge completely, with errors of up to 0.06 pixels in ``x1`` and ``y1``, and ``xstd`` and ``ystd`` underestimated by up to 5%.
 
