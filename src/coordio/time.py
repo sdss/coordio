@@ -44,7 +44,10 @@ class Time:
     ----------
     value
         The input time value. If `None`, the current `datetime.datetime.now`
-        system time will be used.
+        system time will be used. A `~datetime.datetime` is interpreted in
+        ``scale``; if it is timezone-aware and ``scale`` is ``UTC`` it is
+        converted to UTC first (naive datetimes are assumed to be in
+        ``scale``).
     format : str
         The format of the input time.
     scale : str

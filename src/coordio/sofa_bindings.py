@@ -146,7 +146,10 @@ class SOFA(ctypes.CDLL):
         ----------
         date : ~datetime.datetime
             The date to convert. If `None`, `~datetime.datetime.utcnow` will
-            be used and ``scale`` will be ignored.
+            be used and ``scale`` will be ignored. Naive datetimes are
+            assumed to be in ``scale``. If the datetime is timezone-aware
+            and ``scale`` is ``UTC``, the datetime is converted to UTC
+            first; otherwise ``tzinfo`` is ignored.
         scale : str
             The scale of the date.
 
@@ -160,6 +163,12 @@ class SOFA(ctypes.CDLL):
         if date is None:
             date = datetime.datetime.now(datetime.timezone.utc)
             scale = 'UTC'
+
+        if scale.upper() == 'UTC' and date.utcoffset() is not None:
+            # iauDtf2d only receives the date and time fields, so the UTC
+            # offset of a timezone-aware datetime would be silently dropped.
+            # Normalise to UTC before calling SOFA.
+            date = date.astimezone(datetime.timezone.utc)
 
         d1 = c_double()
         d2 = c_double()
