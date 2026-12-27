@@ -4,6 +4,11 @@
 Change Log
 ==========
 
+Next release
+------------
+* `#32 <https://github.com/sdss/coordio/pull/32>`__: Fix ``extract_marginal()`` swapping the x and y axes of the marginal fits (``x1``, ``xstd``, ``xrms``, ``xfitvalid`` and the equivalent ``y`` columns) and of the marginal distributions in the plots. This changes the values of ``x1`` and ``y1`` by up to one pixel.
+
+
 1.19.0 (2026-12-21)
 ------------
 * Remove support for Python 3.9.
