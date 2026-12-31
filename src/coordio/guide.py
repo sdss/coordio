@@ -427,7 +427,7 @@ def cross_match(
     # Reject measured objects without a close neighbour.
     # KDTree.query() assigns an index larger than the initial set of points when
     # the closest neighbour has distance > distance_upper_bound.
-    valid = dd < len(reference_xy)
+    valid = ii < len(reference_xy)
     ii_valid = ii[valid]
 
     # Select valid measured object and their corresponding RA/Dec references.
