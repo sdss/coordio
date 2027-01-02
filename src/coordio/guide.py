@@ -1599,6 +1599,21 @@ class SolvePointing:
         ) + sdss_r
         self.matchedSources["zp"] = zp
 
+    @staticmethod
+    def _dropDuplicates(matched: pandas.DataFrame, distCol: str) -> pandas.DataFrame:
+        """Keep only the closest centroid matched to each Gaia source.
+
+        The nearest neighbour search can assign several centroids to the same
+        source (e.g., when a star without a counterpart in the Gaia table falls
+        near one that has it). Only one of them can be right, and the others
+        bias the fit and the RMS of the camera.
+        """
+
+        closest = matched.sort_values(distCol).drop_duplicates("source_id")
+
+        # Restore the original order of the centroids.
+        return closest.sort_index().reset_index(drop=True)
+
     def _matchWCS(self):
         """Note, only works if there was at least 1 wcs solution provided!
         """
@@ -1624,6 +1639,7 @@ class SolvePointing:
         matched["drSky"] = numpy.sqrt(dra**2 + ddec**2) * 3600
 
         matched = matched[matched.drSky < self.skyDistThresh].reset_index(drop=True)
+        matched = self._dropDuplicates(matched, "drSky")
 
 
         output = radec2wokxy(
@@ -1701,8 +1717,9 @@ class SolvePointing:
 
 
         goodMatches = matched[matched.dr < self.wokDistThresh]
+        goodMatches = goodMatches.reset_index(drop=True)
 
-        self.matchedSources = goodMatches.reset_index(drop=True)
+        self.matchedSources = self._dropDuplicates(goodMatches, "dr")
         self._updateZP()
 
     def _iter(self):
