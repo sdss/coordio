@@ -186,14 +186,15 @@ def radec2wokxy(ra, dec, coordEpoch, waveName, raCen, decCen, obsAngle,
 
     radec = numpy.array([ra, dec]).T
 
+    # Do not modify the input arrays. With pandas>=3 they can be read-only.
     if pmra is not None:
-        pmra[numpy.isnan(pmra)] = 0
+        pmra = numpy.where(numpy.isnan(pmra), 0, pmra)
 
     if pmdec is not None:
-        pmdec[numpy.isnan(pmdec)] = 0
+        pmdec = numpy.where(numpy.isnan(pmdec), 0, pmdec)
 
     if parallax is not None:
-        parallax[numpy.isnan(parallax)] = 0
+        parallax = numpy.where(numpy.isnan(parallax), 0, parallax)
 
     icrs = ICRS(
         radec, epoch=coordEpoch, pmra=pmra, pmdec=pmdec,
