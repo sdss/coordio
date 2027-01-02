@@ -4,7 +4,7 @@
 Change Log
 ==========
 
-Next release
+1.19.2 (2027-01-01)
 ------------
 * `#38 <https://github.com/sdss/coordio/pull/38>`__:
   * Do not match several centroids to the same Gaia source in ``SolvePointing``. Only the closest centroid is kept. Before, the additional matches increased the fit RMS of the camera and biased the fit.
