@@ -7,7 +7,6 @@ Change Log
 Next release
 ------------
 * `#38 <https://github.com/sdss/coordio/pull/38>`__:
-
   * Do not match several centroids to the same Gaia source in ``SolvePointing``. Only the closest centroid is kept. Before, the additional matches increased the fit RMS of the camera and biased the fit.
   * Fix ``radec2wokxy()`` modifying the input proper motions and parallaxes, which failed with pandas 3 when the arrays were read-only.
 
